@@ -1,0 +1,90 @@
+<!doctype html>
+<!-- Document type declaration for standards mode -->
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<!-- Responsive viewport so layout scales on mobile -->
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>The Internet in Egypt — Growth</title>
+
+<!-- Favicon shown in the browser tab -->
+<link rel="icon" type="image/png" href="assets/img/egypt.png">
+
+<!-- Google font used by the Egyptian theme (weight 400/700/800) -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+
+<!-- Main site styles (colors, layout, cards, grids, theme) -->
+<link rel="stylesheet" href="assets/css/styles.css"/>
+
+<!-- Nunjucks templating library (browser build) -->
+<script defer src="js/libs/nunjucks.min.js"></script>
+<!-- Chart.js used for line/doughnut/bar charts -->
+<script defer src="js/libs/chart.umd.js"></script>
+<!-- App bootstrap: nav underline/ticker + routes to render.js -->
+<script defer src="js/main.js"></script>
+</head>
+
+<!-- `theme-egypt` applies the Egypt look; `data-page="growth"` routes to renderGrowth() -->
+<body class="theme-egypt" data-page="growth">
+
+<header class="navbar" role="banner">
+  <div class="container" role="navigation" aria-label="Main">
+    <!-- NEW: quick-facts ticker (populated/rotated by main.js → initNavTicker) -->
+    <div class="nav-ticker" aria-live="polite"></div>
+
+    <!-- Nav links (the active page uses aria-current="page") -->
+    <a href="index.html">Home</a>
+    <a href="timeline.html">Timeline</a>
+    <a href="growth.html" aria-current="page">Growth</a>
+    <a href="today.html">Today</a>
+  </div>
+</header>
+
+<main class="container" role="main">
+  <!-- Page title: context for the charts below -->
+  <h1>Internet Users in Egypt (%)</h1>
+
+  <!-- KPI cards section. `#growth-stats` is filled by renderStats(extra.stats) -->
+  <section class="card" aria-labelledby="kpi-title">
+    <h2 id="kpi-title">Key Growth Metrics</h2>
+    <div id="growth-stats" class="stats-grid"></div>
+  </section>
+
+  <!-- Line chart section. Canvas is targeted by drawUsersTrend(pen.series) -->
+  <section class="card" aria-labelledby="users-title">
+    <h2 id="users-title">Users over time</h2>
+    <div class="chart-box">
+      <canvas id="usersChart"></canvas>
+    </div>
+  </section>
+
+  <!-- Two small charts in a responsive two-column grid -->
+  <section class="two-col">
+    <!-- Donut chart: fed by `types` data from data/growth.json via drawTypeDonut(types) -->
+    <article class="card" aria-labelledby="types-title">
+      <h2 id="types-title">How people connect (demo)</h2>
+      <div class="chart-box small"><canvas id="typeChart"></canvas></div>
+    </article>
+
+    <!-- Bar chart: fed by `speeds` data via drawSpeedBars(speeds) -->
+    <article class="card" aria-labelledby="speed-title">
+      <h2 id="speed-title">Average download speeds (demo)</h2>
+      <div class="chart-box small"><canvas id="speedChart"></canvas></div>
+    </article>
+  </section>
+
+  <!-- Highlights / facts list. `#growth-facts` is filled by renderFacts(extra.facts) -->
+  <section class="card" aria-labelledby="facts-title">
+    <h2 id="facts-title">Highlights</h2>
+    <div id="growth-facts" class="facts-grid"></div>
+  </section>
+</main>
+
+<!-- Decorative Egypt flag stripes footer (sticky footer layout in CSS) -->
+<footer class="flag" role="contentinfo" aria-label="Egypt flag stripes">
+  <div class="stripe red"></div>
+  <div class="stripe white"></div>
+  <div class="stripe black"></div>
+</footer>
+</body>
+</html>

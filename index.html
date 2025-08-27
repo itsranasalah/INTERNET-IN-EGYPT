@@ -1,0 +1,93 @@
+<!doctype html>
+<!-- Document type declaration for standards-compliant rendering -->
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<!-- Responsive viewport so layout scales on phones and desktops -->
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>The Internet in Egypt — Home</title>
+
+<!-- Favicon: small icon shown in the browser tab -->
+<link rel="icon" type="image/png" href="assets/img/egypt.png">
+
+<!-- Web font used by the Egypt theme (weights 400/700/800) -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+
+<!-- Site-wide styles: colors, cards, grids, Egyptian theme, etc. -->
+<link rel="stylesheet" href="assets/css/styles.css"/>
+
+<!-- Nunjucks template engine (browser build) -->
+<script defer src="js/libs/nunjucks.min.js"></script>
+<!-- Chart.js library (used on other pages; harmless to include here) -->
+<script defer src="js/libs/chart.umd.js"></script>
+<!-- App bootstrap: navbar underline/ticker + route to render.js by data-page -->
+<script defer src="js/main.js"></script>
+</head>
+
+<!-- `theme-egypt` applies the visual theme; `data-page="home"` routes to renderHome() -->
+<body class="theme-egypt" data-page="home">
+<header class="navbar" role="banner">
+  <div class="container" role="navigation" aria-label="Main">
+    <!-- Quick-facts ticker area (populated/rotated by main.js → initNavTicker) -->
+    <div class="nav-ticker" aria-live="polite"></div>
+
+    <!-- Primary navigation links; the current page uses aria-current="page" -->
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="timeline.html">Timeline</a>
+    <a href="growth.html">Growth</a>
+    <a href="today.html">Today</a>
+  </div>
+</header>
+
+<main class="container" role="main">
+  <!-- Hero section: title, short description, and calls-to-action -->
+  <section class="hero card" aria-labelledby="home-hero-title">
+    <div>
+      <h1 id="home-hero-title">The Internet in Egypt</h1>
+      <p class="lead">
+        A quick look at how Egyptians came online, how we connect today, and where access is heading.
+      </p>
+      <!-- CTA buttons link to deeper pages -->
+      <div class="cta-row" aria-label="quick links">
+        <a class="cta" href="timeline.html">See full timeline</a>
+        <a class="cta ghost" href="growth.html">View growth dashboard</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Snapshot KPI cards. Container is filled by renderHome() using templates/snapshot.njk and data/home.json -->
+  <section class="card" aria-labelledby="snap-title">
+    <!-- h2 visually hidden but exposed to screen readers -->
+    <h2 id="snap-title" class="sr-only">Snapshot</h2>
+    <div id="home-snapshots" class="snapshots-grid"></div>
+  </section>
+
+  <!-- “Milestones at a glance” scroller. UL is populated by renderHome() with a small subset of timeline.json -->
+  <section class="card">
+    <h2>Milestones at a glance</h2>
+    <div class="mini-timeline">
+      <ul id="mini-tl" class="mini-tl"></ul>
+    </div>
+  </section>
+
+  <!-- Internet Service Providers list. Filled by renderISPsInto('#isp-grid') using templates/isp-card.njk and data/isps.json -->
+  <section class="card" aria-labelledby="isps-title">
+    <h3 id="isps-title">Internet Service Providers</h3>
+    <div id="isp-grid" class="isp-grid"></div>
+  </section>
+
+  <!-- “Did you know?” facts. Filled by renderFactsInto('#facts-grid') with data from data/home.json -->
+  <section class="card" aria-labelledby="facts-title">
+    <h3 id="facts-title">Did you know?</h3>
+    <div id="facts-grid" class="facts-grid"></div>
+  </section>
+</main>
+
+<!-- Decorative Egypt flag stripes; sticky at the bottom via the base layout CSS -->
+<footer class="flag" role="contentinfo" aria-label="Egypt flag stripes">
+  <div class="stripe red"></div>
+  <div class="stripe white"></div>
+  <div class="stripe black"></div>
+</footer>
+</body>
+</html>

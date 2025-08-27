@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- Document type declaration for standards-compliant rendering -->
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<!-- Responsive viewport so layout scales on phones and desktops -->
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>The Internet in Egypt — Timeline</title>
+<!-- Favicon -->
+<link rel="icon" type="image/png" href="assets/img/egypt.png">
+<!-- Google font used by the Egypt theme -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<!-- Site-wide styles (cards, grids, Egyptian theme, etc.) -->
+<link rel="stylesheet" href="assets/css/styles.css"/>
+
+<!-- Nunjucks template engine (browser build); required by render.js helpers -->
+<script defer src="js/libs/nunjucks.min.js"></script>
+<!-- App bootstrap: nav underline/ticker + routes to renderTimeline() based on data-page -->
+<script defer src="js/main.js"></script>
+</head>
+<!-- `theme-egypt` applies the visual theme; `data-page="timeline"` makes main.js call renderTimeline() -->
+<body class="theme-egypt" data-page="timeline">
+<header class="navbar" role="banner">
+  <div class="container" role="navigation" aria-label="Main">
+    <!-- NEW: quick-facts ticker (no logo). Content is injected/rotated by initNavTicker() in main.js -->
+    <div class="nav-ticker" aria-live="polite"></div>
+
+    <!-- Nav links for the site; current page marked with aria-current="page" -->
+    <a href="index.html">Home</a>
+    <a href="timeline.html" aria-current="page">Timeline</a>
+    <a href="growth.html">Growth</a>
+    <a href="today.html">Today</a>
+  </div>
+</header>
+
+<main class="container" role="main">
+  <!-- Page title for the timeline view -->
+  <h1>Timeline (2000–2025)</h1>
+
+  <!-- Single full-width card that contains the grid -->
+  <section class="card" aria-labelledby="milestones-title">
+    <h2 id="milestones-title">Milestones</h2>
+
+    <!-- 3-per-row responsive grid. renderTimeline() fills this with year cards in order (2000, 2001, 2002, …). -->
+    <div id="tl-masonry" class="tl-grid"></div>
+  </section>
+</main>
+
+<!-- Decorative Egypt flag stripes; sticky footer layout maintained by CSS -->
+<footer class="flag" role="contentinfo" aria-label="Egypt flag stripes">
+  <div class="stripe red"></div>
+  <div class="stripe white"></div>
+  <div class="stripe black"></div>
+</footer>
+</body>
+</html>
